@@ -1,0 +1,188 @@
+
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novo Chamado — Suporte TI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #111;
+      padding: 3rem 2rem;
+    }
+ 
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+ 
+    .top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+ 
+    h1 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #111;
+    }
+ 
+    .back {
+      font-size: 13px;
+      color: #aaa;
+      text-decoration: none;
+    }
+ 
+    .back:hover { color: #111; }
+ 
+    .form { display: flex; flex-direction: column; gap: 1.25rem; }
+ 
+    .field { display: flex; flex-direction: column; gap: 6px; }
+ 
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+ 
+    input[type="text"],
+    textarea,
+    select {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: #111;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+ 
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #aaa;
+    }
+ 
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.5;
+    }
+ 
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+ 
+    .divider {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: 0.25rem 0;
+    }
+ 
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 0.5rem;
+    }
+ 
+    .btn-cancel {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #aaa;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 0;
+    }
+ 
+    .btn-cancel:hover { color: #111; }
+ 
+    .btn-submit {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      background: #111;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+ 
+    .btn-submit:hover { background: #333; }
+  </style>
+</head>
+<body>
+<div class="page">
+ 
+  <div class="top">
+    <h1>Abrir chamado</h1>
+    <a href="/" class="back">← voltar</a>
+  </div>
+ 
+  <form action="/novo" method="POST" class="form">
+ 
+    <div class="field">
+      <label for="titulo">Título</label>
+      <input type="text" id="titulo" name="titulo" placeholder="Ex: Computador não liga" required>
+    </div>
+ 
+    <div class="field">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" name="descricao" placeholder="Descreva o problema com detalhes..." required></textarea>
+    </div>
+ 
+    <div class="row">
+      <div class="field">
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria">
+          <option value="">Selecionar</option>
+          <option value="Hardware">Hardware</option>
+          <option value="Software">Software</option>
+          <option value="Rede">Rede</option>
+          <option value="Acesso">Acesso</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+ 
+      <div class="field">
+        <label for="prioridade">Prioridade</label>
+        <select id="prioridade" name="prioridade">
+          <option value="">Selecionar</option>
+          <option value="Baixa">Baixa</option>
+          <option value="Media">Média</option>
+          <option value="Alta">Alta</option>
+        </select>
+      </div>
+    </div>
+ 
+    <hr class="divider">
+ 
+    <div class="actions">
+      <a href="/" class="btn-cancel">Cancelar</a>
+      <button type="submit" class="btn-submit">Abrir chamado</button>
+    </div>
+ 
+  </form>
+ 
+</div>
+</body>
+</html>
